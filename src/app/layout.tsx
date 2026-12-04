@@ -1,37 +1,27 @@
 import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-jb" });
 
 export const metadata: Metadata = {
-  title: "Ravikiran Edaboina | AI Engineer Portfolio",
-  description: "Portfolio of Ravikiran Edaboina, a B.Tech Student & Aspiring AI Engineer.",
+  metadataBase: new URL("https://bit-logger.github.io"),
+  title: "Ravikiran Edaboina — Forward Deployed Engineer × AI",
+  description:
+    "Ravikiran Edaboina: Forward Deployed Engineer and CSE undergrad building AI products end to end. Dr.Care, Kinetrexa Match, CampusBuzz, Lucy AI and more.",
+  openGraph: {
+    title: "Ravikiran Edaboina — Forward Deployed Engineer × AI",
+    description: "I ship AI that works in the real world.",
+    images: ["/Ravikiran_Portfolio/ravi-hd.jpg"],
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${outfit.variable} ${inter.variable} antialiased bg-background text-foreground transition-colors duration-300`}
-      >
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
-      </body>
+      <body className={`${anton.variable} ${inter.variable} ${mono.variable}`}>{children}</body>
     </html>
   );
 }
